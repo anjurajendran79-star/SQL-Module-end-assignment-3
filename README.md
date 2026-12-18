@@ -12,7 +12,15 @@ imputed missing value using mode
 
 
 
+
+
+
 <img width="825" height="157" alt="image" src="https://github.com/user-attachments/assets/9920ac2d-d054-4885-b68a-0a05ff13c8b6" />
+
+
+
+
+
 
 
 
@@ -23,14 +31,43 @@ imputed missing value using mode
 
 
 
+
+
+
+
 <img width="712" height="201" alt="image" src="https://github.com/user-attachments/assets/ca2ca333-d2de-4ede-8f91-0d37f0e8f07a" />
+
+
+
+
+
+
 
 
 
 <img width="333" height="119" alt="image" src="https://github.com/user-attachments/assets/08700f4b-1be6-40b5-a687-438e7ce585de" />
 
 
+
+
+
+
+
+
+
+
+
 <img width="332" height="120" alt="image" src="https://github.com/user-attachments/assets/45a728ff-fd0d-4af3-b9f9-b8c8e901b5bd" />
+
+
+
+
+
+
+
+
+
+
 
 
 
@@ -39,7 +76,16 @@ imputed missing value using mode
 
 
 
+
+
+
 <img width="304" height="94" alt="image" src="https://github.com/user-attachments/assets/24b622f7-82be-4ee7-92f1-1bd492e66056" />
+
+
+
+
+
+
 
 
 <img width="316" height="78" alt="image" src="https://github.com/user-attachments/assets/013b9f6d-aab3-4843-be7a-e1dc540d347a" />
@@ -47,18 +93,42 @@ imputed missing value using mode
 
 
 
+
+
+
 <img width="255" height="105" alt="image" src="https://github.com/user-attachments/assets/3ed5f093-d6a2-43a7-8813-9f30048da0d2" />
+
+
+
+
 
 
 <img width="262" height="64" alt="image" src="https://github.com/user-attachments/assets/3f4a0422-e645-4698-b2aa-695640bfb38f" />
 
 
+
+
+
 <img width="305" height="88" alt="image" src="https://github.com/user-attachments/assets/77ce93c5-d5f9-4df9-b7c2-03991ae3cf38" />
+
+
+
 
 
 <img width="476" height="180" alt="image" src="https://github.com/user-attachments/assets/404bc714-bec6-4a27-9cd7-de87aef69236" />
 
+
+
+
+
+
+
 <img width="343" height="189" alt="image" src="https://github.com/user-attachments/assets/d2942c88-cbe7-4663-9f81-50a59dd0795f" />
+
+
+
+
+
 
 
 
