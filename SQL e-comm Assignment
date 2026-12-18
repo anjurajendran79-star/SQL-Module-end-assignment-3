@@ -1,0 +1,92 @@
+use ecomm;
+set sql_safe_updates = 0;
+update customer_churn
+set
+WarehouseToHome=coalesce(WarehouseToHome,(select round(avg(WareHouseToHome)) from (select WareHouseToHome from customer_churn)as t1)),
+HourSpendOnApp=coalesce(HourSpendOnApp,(select round(avg(HourSpendOnApp))from(select HourSpendOnApp from customer_churn)as t2)),
+OrderAmountHikeFromlastYear=coalesce(OrderAmountHikeFromlastYear,(select round(avg(OrderAmountHikeFromlastYear))from(select OrderAmountHikeFromlastYear from customer_churn)as t3)),
+DaySinceLastOrder=coalesce(DaySinceLastOrder,(select round(avg(DaySinceLastOrder))from(select DaysinceLastOrder from customer_churn)as t4));
+describe customer_churn;
+use ecomm;
+set sql_safe_updates=0;
+update customer_churn
+set
+Tenure=COALESCE(Tenure,(select Tenure from(select Tenure from customer_churn
+ where Tenure is not null group by Tenure order by count(*)desc LIMIT 1)AS t1)),
+CouponUsed = coalesce(CouponUsed,(select CouponUsed 
+from(select CouponUsed from customer_churn where CouponUsed is not null group by CouponUsed order by count(*)desc limit 1)as t2)),
+OrderCount= coalesce(OrderCount,(select OrderCount from (select OrderCount from customer_churn 
+where OrderCount is not null group by OrderCount order by count(*)desc limit 1)as t3));
+delete from customer_churn where WarehouseToHome>100;
+use ecomm;
+set SQL_SAFE_UPDATES=0;
+update customer_churn set preferredLoginDevice='mobile phone' where PreferredLoginDevice='phone';
+update customer_churn set PreferedOrderCat='mobile Phone'where PreferedOrderCat = 'mobile';
+update customer_churn set PreferredPaymentMode='Cash On Delivery' WHERE PreferredPaymentMode='COD';
+update customer_churn set PreferredPaymentMode ='CreditCard' WHERE PreferredPaymentMode='CC';
+alter table customer_churn
+rename column PreferedOrderCat to PreferredOrderCat,
+rename column HourSpendOnApp to HoursSpentOnApp;
+use ecomm;
+describe customer_churn;
+
+select round(sum(case when ChurnStatus='churned' and complaintReceived='yes' then 1 else 0 end)*100.0/nullif(sum(case when ChurnStatus='churned'
+ then 1 else 0 end),0),2)
+as Churned_complaint_percentage from customer_churn;
+select CityTier,count(*) as Churned_customers from customer_churn
+where ChurnStatus='churned'
+and PreferredOrderCat='Laptop & Accessory' group by cityTier
+order by churned_customers desc limit 1;
+use ecomm;
+select PreferredPaymentMode,count(*)as customer_count from customer_churn where ChurnStatus='active'group by PreferredPaymentMode
+order by customer_count desc limit 1;
+select sum(OrderAmountHikefromlastYear)AS total_order_hike 
+from customer_churn where maritalstatus='single' and PreferredLoginDevice like '% Mobile %';
+SELECT AVG(NumberOfDeviceRegistered)as avg_devices_registered
+from customer_churn
+where PreferredPaymentMode='UPI';
+SELECT CityTIER,COUNT(*)AS Customer_count
+from customer_churn
+group by CityTier
+order by customer_count desc limit 1;
+select Gender,SUM(CouponUsed)as total_coupons from customer_churn
+group by Gender
+Order by total_coupons desc limit 1 ;
+
+select sum(OrderCount)as total_order_count
+from customer_churn
+where PreferredPaymentMode in('Credit Card','cc')and satisfactionScore=(select max(SatisfactionScore)from customer_churn);
+select avg(SatisfactionScore)as avg_satisfaction_Score from customer_churn where complaintReceived='yes';
+select preferredOrderCat,count(*)as customer_count from customer_churn
+where couponUsed>5
+group by PreferredOrderCat
+order by customer_count desc;
+select PreferredOrderCat,avg(cashbackAmount)as avg_cashback
+from customer_churn
+group by preferredOrderCat
+order by avg_cashback desc
+limit 3;
+
+
+select*from customer_churn
+where MaritalStatus='Married'
+and CityTier=1 and OrderCount>(select avg(OrderCount)
+from customer_churn);
+use ecomm;
+create table customer_retuns(
+ReturnID INT PRIMARY KEY,CustomerID INT,
+ReturnDate date,Refundamount decimal(10,2));
+insert into customer_retuns(ReturnID,CustomerID,ReturnDate,RefundAmount)values
+(1001,50022,'2023-01-01',2130),
+(1002,50316,'2023-01-23',2000),
+(1003,51099,'2023-02-14',2290),
+(1004,52321,'2023-03-08',2510),
+(1005,52928,'2023-03-20',3000),
+(1006,53749,'2023-04-17',1740),
+(1007,54206,'2023-04-21',3250),
+(1008,54838,'2023-04-30',1990);
+select cr.ReturnID,cr.ReturnDate,cr.Refundamount,c.*
+from customer_retuns cr inner join
+customer_churn c on cr.customerID=c.CustomerID
+WHERE C.Churn=1
+and c.Complain=1;
